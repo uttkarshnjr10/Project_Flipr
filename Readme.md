@@ -65,6 +65,10 @@ npm install
 | POST  | /api/v1/newsletter     | Subscribe to newsletter        | Public  |
 | GET   | /api/v1/newsletter     | View newsletter subscribers    | Private |
 
+For the admin you can use a demo account which is already present in database 
+    email = user@gmail.com
+    password = 123456
+
 🛡️ Security
 HttpOnly Cookies: Access tokens are stored in HttpOnly cookies to prevent XSS attacks.
 
