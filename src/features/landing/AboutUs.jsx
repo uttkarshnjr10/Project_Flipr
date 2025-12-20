@@ -1,6 +1,6 @@
 import React from 'react';
 
-const SectionThree = () => {
+const AboutUs = () => {
   return (
     <section className="relative bg-white py-24 overflow-hidden min-h-screen flex flex-col justify-center">
       
@@ -106,4 +106,4 @@ const SectionThree = () => {
     </section>
   );
 };
-export default SectionThree;
+export default AboutUs;

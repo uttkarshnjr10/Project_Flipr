@@ -1,7 +1,7 @@
 import React from 'react';
 import { Home, Paintbrush, CircleDollarSign, ChevronRight } from 'lucide-react';
 
-const SectionTwo = () => {
+const WhyChooseUs = () => {
   return (
     <section className="relative bg-white py-20 overflow-hidden min-h-screen flex flex-col justify-center">
       
@@ -128,4 +128,4 @@ const SectionTwo = () => {
     </section>
   );
 };
-export default SectionTwo;
+export default WhyChooseUs;
