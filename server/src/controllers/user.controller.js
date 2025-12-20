@@ -60,7 +60,8 @@ const loginUser = asyncHandler(async (req, res) => {
 
     const options = {
         httpOnly: true, // Client JS cannot read this cookie 
-        secure: true
+        secure: true,
+        sameSite: "None"
     };
 
     return res

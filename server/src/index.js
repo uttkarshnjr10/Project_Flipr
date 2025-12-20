@@ -11,9 +11,9 @@ const startServer = async () => {
         const { app } = await import("./app.js");
 
         await connectDB();
-
-        app.listen(process.env.PORT || 8000, () => {
-            console.log(`Server is running at port : ${process.env.PORT}`);
+        const port = process.env.PORT || 8000;
+        app.listen(port || 8000, () => {
+            console.log(`Server is running at port : ${port}`);
         });
     } catch (err) {
         console.log("Startup error: ", err);
