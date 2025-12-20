@@ -54,8 +54,8 @@ const ProjectsSection = ({ projects = [] }) => {
 
         {/* Horizontal Cards */}
         <div className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory scrollbar-hide">
-          {data.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+          {data.map((project, index) => (
+            <ProjectCard key={project._id || project.id || index} project={project} />
           ))}
         </div>
 

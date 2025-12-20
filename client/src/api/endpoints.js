@@ -11,6 +11,7 @@ export const ENDPOINTS = {
   // Admin Routes
   ADMIN_LOGIN: "/users/login", // POST
   ADMIN_REGISTER: "/users/register", // POST (One-time setup)
+  ADMIN_LOGOUT: "/users/logout", // POST (Added this)
   ADMIN_PROJECTS: "/projects", // POST (Create)
   ADMIN_CLIENTS: "/clients",   // POST (Create)
   ADMIN_CONTACTS: "/contacts", // GET (View)

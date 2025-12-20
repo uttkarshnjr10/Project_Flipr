@@ -5,13 +5,11 @@ import { toast } from 'react-toastify';
 import { loginAdmin, registerAdmin } from '../api/auth.service';
 
 const AdminLogin = () => {
-    const [isLoginMode, setIsLoginMode] = useState(true); // Toggle state
+    const [isLoginMode, setIsLoginMode] = useState(true); 
     const navigate = useNavigate();
     
-    // React Hook Form setup
     const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm();
 
-    // Toggle handler (clears form when switching)
     const toggleMode = () => {
         setIsLoginMode(!isLoginMode);
         reset();
@@ -23,17 +21,18 @@ const AdminLogin = () => {
                 // --- LOGIN LOGIC ---
                 const response = await loginAdmin(data);
                 
-                // 1. Save Token (Matches your httpClient interceptor)
                 localStorage.setItem('adminToken', response.data.accessToken);
                 localStorage.setItem('user', JSON.stringify(response.data.user));
                 
                 toast.success("Welcome back, Admin!");
-                navigate('/admin/dashboard'); // We will build this route later
+                
+                // 🔴 FIX: Changed from '/admin/dashboard' to '/admin' to match App.jsx
+                navigate('/admin'); 
             } else {
                 // --- REGISTER LOGIC ---
                 await registerAdmin(data);
                 toast.success("Account created! Please login now.");
-                setIsLoginMode(true); // Switch back to login view
+                setIsLoginMode(true); 
             }
         } catch (error) {
             const msg = error.response?.data?.message || "Something went wrong";
@@ -44,8 +43,6 @@ const AdminLogin = () => {
     return (
         <div className="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
             <div className="max-w-md w-full space-y-8">
-                
-                {/* Header Section */}
                 <div className="text-center">
                     <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
                         {isLoginMode ? 'Sign in to Dashboard' : 'Create Admin Account'}
@@ -55,11 +52,8 @@ const AdminLogin = () => {
                     </p>
                 </div>
 
-                {/* Card Container */}
                 <div className="bg-white py-8 px-4 shadow-xl rounded-lg sm:px-10 border border-gray-100">
                     <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
-                        
-                        {/* Email Field */}
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Email Address</label>
                             <div className="mt-1">
@@ -75,7 +69,6 @@ const AdminLogin = () => {
                             </div>
                         </div>
 
-                        {/* Password Field */}
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Password</label>
                             <div className="mt-1">
@@ -91,7 +84,6 @@ const AdminLogin = () => {
                             </div>
                         </div>
 
-                        {/* Submit Button */}
                         <div>
                             <button
                                 type="submit"
@@ -103,7 +95,6 @@ const AdminLogin = () => {
                         </div>
                     </form>
 
-                    {/* Toggle Option */}
                     <div className="mt-6">
                         <div className="relative">
                             <div className="absolute inset-0 flex items-center">

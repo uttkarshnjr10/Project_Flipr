@@ -45,7 +45,7 @@ const Hero = () => {
         </div>
 
         <div className="w-full max-w-[400px] mt-8 md:mt-0">
-          <div className="bg-[#3b4c7a]/90 backdrop-blur-sm p-8 rounded-md border border-white/20 shadow-2xl">
+           <div className="bg-[#3b4c7a]/60 p-8 rounded-md border border-white/20 shadow-2xl">
             <div className="text-center mb-6">
               <h3 className="text-2xl font-bold text-white">Get a Free</h3>
               <h3 className="text-2xl font-bold text-white">Consultation</h3>
