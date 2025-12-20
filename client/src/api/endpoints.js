@@ -1,19 +1,17 @@
 // src/api/endpoints.js
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000/api/v1";
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 export const ENDPOINTS = {
-  // Public Routes
-  PROJECTS: "/projects",       // GET
-  CLIENTS: "/clients",         // GET
-  CONTACT: "/contacts",        // POST
-  NEWSLETTER: "/newsletter",   // POST
+  PROJECTS: "/projects",
+  CLIENTS: "/clients",
+  CONTACT: "/contacts",
+  NEWSLETTER: "/newsletter",
 
-  // Admin Routes
-  ADMIN_LOGIN: "/users/login", // POST
-  ADMIN_REGISTER: "/users/register", // POST (One-time setup)
-  ADMIN_LOGOUT: "/users/logout", // POST (Added this)
-  ADMIN_PROJECTS: "/projects", // POST (Create)
-  ADMIN_CLIENTS: "/clients",   // POST (Create)
-  ADMIN_CONTACTS: "/contacts", // GET (View)
-  ADMIN_SUBSCRIBERS: "/newsletter", // GET (View)
+  ADMIN_LOGIN: "/users/login",
+  ADMIN_REGISTER: "/users/register",
+  ADMIN_LOGOUT: "/users/logout",
+  ADMIN_PROJECTS: "/projects",
+  ADMIN_CLIENTS: "/clients",
+  ADMIN_CONTACTS: "/contacts",
+  ADMIN_SUBSCRIBERS: "/newsletter",
 };
