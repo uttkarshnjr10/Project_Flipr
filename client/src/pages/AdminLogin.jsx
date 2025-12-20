@@ -18,7 +18,7 @@ const AdminLogin = () => {
     const onSubmit = async (data) => {
         try {
             if (isLoginMode) {
-                // --- LOGIN LOGIC ---
+                
                 const response = await loginAdmin(data);
                 
                 localStorage.setItem('adminToken', response.data.accessToken);
@@ -26,10 +26,9 @@ const AdminLogin = () => {
                 
                 toast.success("Welcome back, Admin!");
                 
-                // 🔴 FIX: Changed from '/admin/dashboard' to '/admin' to match App.jsx
                 navigate('/admin'); 
             } else {
-                // --- REGISTER LOGIC ---
+
                 await registerAdmin(data);
                 toast.success("Account created! Please login now.");
                 setIsLoginMode(true); 
@@ -54,7 +53,17 @@ const AdminLogin = () => {
 
                 <div className="bg-white py-8 px-4 shadow-xl rounded-lg sm:px-10 border border-gray-100">
                     <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
-                        <div>
+                        <div className="mb-4 rounded-md bg-blue-50 border border-blue-100 px-4 py-3 text-sm text-blue-700">
+                                <p className="font-medium">Demo Credentials (for trial)</p>
+                                <p className="mt-1">
+                                    Email: <span className="font-mono">user@gmail.com</span>
+                                </p>
+                                <p>
+                                    Password: <span className="font-mono">123456</span>
+                                </p>
+                                </div>
+
+                             <div>
                             <label className="block text-sm font-medium text-gray-700">Email Address</label>
                             <div className="mt-1">
                                 <input
