@@ -16,14 +16,20 @@ export const usePublicData = () => {
           httpClient.get(ENDPOINTS.CLIENTS)
         ]);
 
-        // Support standard response 
-        const pData = projectsRes.data.data || projectsRes.data || [];
-        const cData = clientsRes.data.data || clientsRes.data || [];
+        // Helper to safely extract array data
+        const getArrayData = (res) => {
+           const potentialData = res.data?.data || res.data;
+           return Array.isArray(potentialData) ? potentialData : [];
+        };
 
-        setProjects(pData);
-        setClients(cData);
+        setProjects(getArrayData(projectsRes));
+        setClients(getArrayData(clientsRes));
+
       } catch (err) {
         console.error("API Error:", err);
+        // Optional: Set empty arrays on error to trigger fallback UI
+        setProjects([]);
+        setClients([]);
       } finally {
         setLoading(false);
       }

@@ -1,9 +1,17 @@
 import multer from "multer";
+import fs from "fs";
+import path from "path";
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
+    const tempDir = "./public/temp";
     
-    cb(null, "./public/temp"); 
+    // Check if directory exists, if not create it
+    if (!fs.existsSync(tempDir)) {
+      fs.mkdirSync(tempDir, { recursive: true });
+    }
+    
+    cb(null, tempDir); 
   },
   filename: function (req, file, cb) {
     const uniqueSuffix = Date.now() + "-" + Math.round(Math.random() * 1e9);
